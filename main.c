@@ -1,6 +1,5 @@
 /*
  * TODO:
- *  - Add the ability to specify a directory to run the server in
  *  - When not able to generate a response send 501 NOT IMPLEMENTED
  *    ERROR instead of closing the connection
  *  - Implement more kinds of requests
@@ -96,6 +95,16 @@ void *get_in_addr(struct sockaddr *sa) {
 }
 
 int main(int argc, char *argv[]) {
+  if (argc < 2) {
+    fprintf(stderr, "Usage: server DIR\n");
+    exit(0);
+  }
+
+  if (chdir(argv[1]) != 0) {
+    fprintf(stderr, "Usage: server DIR\n");
+    exit(0);
+  }
+
   int serv_fd, client_fd;
 
   struct addrinfo hints, *servinfo, *p;
