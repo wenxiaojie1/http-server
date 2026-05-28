@@ -34,11 +34,11 @@ void handle_client(int client_fd) {
       exit(1);
     }
 
-    printf("RECIVED\n\n%.*s\n", bytes_recived, buffer);
+    printf("\nRECIVED\n\n%s\n", buffer);
 
     http_request_token_list *request;
-    if (parse_http_request(buffer, &request) == -1) {
-      fprintf(stderr, "parse_http_request failed\n");
+    if (tokenize_http_request(buffer, &request) == -1) {
+      fprintf(stderr, "tokenize_http_request failed\n");
       close(client_fd);
       exit(1);
     }
@@ -49,6 +49,8 @@ void handle_client(int client_fd) {
       close(client_fd);
       exit(1);
     }
+
+    free_http_request_token_list(request);
 
     printf("\nRESPONSE\n\n");
     printf("%s\n", response);

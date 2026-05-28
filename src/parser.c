@@ -97,7 +97,7 @@ typedef struct {
   char *body;
 } http_request_token_list;
 
-int free_http_token_list(http_request_token_list *request) {
+int free_http_request_token_list(http_request_token_list *request) {
   if (request == NULL) return -1;
 
   free_token_list(request->start_line);
@@ -137,7 +137,7 @@ int get_header_value_array(const char *target_header, http_request_token_list *r
   return 0;
 }
 
-int parse_http_request(char *buffer, http_request_token_list **request) {
+int tokenize_http_request(char *buffer, http_request_token_list **request) {
   if (request == NULL) return -1;
 
   *request = malloc(sizeof(http_request_token_list));
@@ -147,8 +147,8 @@ int parse_http_request(char *buffer, http_request_token_list **request) {
   
   if (tokenize_buffer(list->tokens[0], " ", "\0", &(*request)->start_line) == -1) return -1;
   
-  printf("\nSTART LINE\n\n");
-  if (print_token_list((*request)->start_line) == -1) return -1;
+  // printf("\nSTART LINE\n\n");
+  // if (print_token_list((*request)->start_line) == -1) return -1;
 
   (*request)->headers = malloc(sizeof(token_list));
   (*request)->header_values = malloc(sizeof(token_list));
@@ -162,11 +162,11 @@ int parse_http_request(char *buffer, http_request_token_list **request) {
     if (add_token(saveptr, strlen(saveptr), (*request)->header_values) == -1) return -1;
   }
 
-  printf("\nHEADERS\n\n");
-  if (print_token_list((*request)->headers) == -1) return -1;
+  // printf("\nHEADERS\n\n");
+  // if (print_token_list((*request)->headers) == -1) return -1;
 
-  printf("\nHEADER VALUES\n\n");
-  if (print_token_list((*request)->header_values) == -1) return -1;
+  // printf("\nHEADER VALUES\n\n");
+  // if (print_token_list((*request)->header_values) == -1) return -1;
 
   char *content_length;
   if (get_header_value("Content-Length", *request, &content_length)) {
@@ -183,8 +183,8 @@ int parse_http_request(char *buffer, http_request_token_list **request) {
 
     (*request)->body[body_length] = '\0';
 
-    printf("\nBODY\n\n");
-    printf("%s\n", (*request)->body);
+    // printf("\nBODY\n\n");
+    // printf("%s\n", (*request)->body);
   }
 
   if (free_token_list(list) == -1) return -1;
@@ -233,7 +233,7 @@ int generate_response(http_request_token_list *request, char **buffer) {
     );
   } else {
     status = "404 NOT FOUND";
-    headers = "Connection: close\r\n";
+    headers = "Connection: keep-alive\r\n";
     body = "";
   }
 

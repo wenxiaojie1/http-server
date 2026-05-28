@@ -19,9 +19,9 @@ typedef struct {
   char *body;
 } http_request_token_list;
 
-int free_http_token_list(http_request_token_list *request);
+int free_http_request_token_list(http_request_token_list *request);
 
-int parse_http_request(char *buffer, http_request_token_list **request);
+int tokenize_http_request(char *buffer, http_request_token_list **request);
 
 int generate_response(http_request_token_list *request, char **response);
 

@@ -2,14 +2,14 @@ FLAGS = -Wall -g
 
 all: server clean
 
-server: main.o parser.o
+server: main parser
 	mkdir -p bin
 	gcc main.o parser.o -o bin/server $(FLAGS)
 
-main.o:
+main:
 	gcc main.c -c $(FLAGS)
 
-parser.o:
+parser:
 	gcc src/parser.c -c $(FLAGS)
 
 clean:
