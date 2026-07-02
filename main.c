@@ -25,16 +25,16 @@
 
 void handle_client(int client_fd) {
   char buffer[1024];
-  int bytes_recived;
+  int bytes_received;
 
-  while ((bytes_recived = recv(client_fd, buffer, sizeof(buffer), 0)) != 0) {
-    if (bytes_recived == -1) {
+  while ((bytes_received = recv(client_fd, buffer, sizeof(buffer), 0)) != 0) {
+    if (bytes_received == -1) {
       fprintf(stderr, "recv: %s\n", strerror(errno));
       close(client_fd);
       exit(1);
     }
 
-    printf("\nRECIVED\n\n%s\n", buffer);
+    printf("\nRECEIVED\n\n%s\n", buffer);
 
     http_request_token_list *request;
     if (tokenize_http_request(buffer, &request) == -1) {
